@@ -80,4 +80,25 @@ class ResponsiveImageHelper
 
         return '<img ' . implode(' ', $parts) . '>';
     }
+
+    /**
+     * Emits a Core Web Vitals LCP <link rel="preload" as="image"> tag matching responsive srcset.
+     *
+     * @param  int[] $widths
+     */
+    public static function preloadLink(
+        string $baseUrl,
+        int $width,
+        array $widths = [320, 640, 960, 1280],
+        string $format = 'webp',
+        string $sizes = '100vw'
+    ): string {
+        $attrs = self::attributes($baseUrl, $width, 1, $widths, true, $format, $sizes);
+        return sprintf(
+            '<link rel="preload" as="image" href="%s" imagesrcset="%s" imagesizes="%s" fetchpriority="high">',
+            htmlspecialchars((string) $attrs['src'], ENT_QUOTES, 'UTF-8'),
+            htmlspecialchars((string) $attrs['srcset'], ENT_QUOTES, 'UTF-8'),
+            htmlspecialchars((string) $attrs['sizes'], ENT_QUOTES, 'UTF-8')
+        );
+    }
 }
